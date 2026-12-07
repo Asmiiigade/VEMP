@@ -95,6 +95,16 @@ curl -s -X POST localhost:3000/events -H "Content-Type: application/json" \
 curl -s -X POST localhost:3000/events/<EVENT_ID>/register -H "Authorization: Bearer <ATTENDEE_TOKEN>"
 ```
 
+### Postman collection
+
+[`postman/VEMP.postman_collection.json`](postman/VEMP.postman_collection.json) has a request for every endpoint, including the error cases (401, 403, 409 and so on). Each request checks its own response.
+
+1. In Postman, choose **Import** and select the file.
+2. Start the server with `npm start`.
+3. Run the requests from top to bottom, or click **Run collection**.
+
+The register and login requests save `organizerToken` and `attendeeToken`, and Create Event saves `eventId`, so you never copy them by hand. Each run uses new email addresses, so you can run it again without restarting the server. If your server isn't on port 3000, change the `baseUrl` collection variable.
+
 ## Project structure
 
 ```
